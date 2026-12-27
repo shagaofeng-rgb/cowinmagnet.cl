@@ -32,6 +32,7 @@ export type NewsArticle = {
   eventFingerprint?: string;
   canonicalUrl?: string;
   publishedAt?: string;
+  updatedAt?: string;
   topicClusterId?: string;
   informationGainScore?: number;
   duplicationScore?: number;
@@ -80,6 +81,7 @@ function normalizeNewsItem(item: Record<string, any>): NewsArticle {
     eventFingerprint: item.eventFingerprint || "",
     canonicalUrl: item.canonicalUrl || "",
     publishedAt,
+    updatedAt: item.updatedAt || undefined,
     topicClusterId: item.topicClusterId || "",
     informationGainScore: item.informationGainScore,
     duplicationScore: item.duplicationScore,

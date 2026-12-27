@@ -74,7 +74,7 @@ export default async function NewsPostPage({ params }: { params: Promise<{ local
             <p>{post.editorialDisclaimer || t(locale, "Esta es una sintesis editorial independiente. No reproduce el articulo completo de la fuente original.", "Esta e uma sintese editorial independente. Nao reproduz o artigo completo da fonte original.", "This is an independent editorial summary and does not reproduce the full source article.")}</p>
             {post.imageCredit ? <p><strong>{t(locale, "Imagen", "Imagem", "Image")}:</strong> {post.imageCredit}. {t(locale, "Politica", "Politica", "Policy")}: {post.imagePolicy || "remote source image with credit"}.</p> : null}
           </div>
-        <div className="article-body"><ArticleContent body={post.body || ""} /></div>
+        <div className="article-body"><ArticleContent body={post.body || ""} /></div>{post.slug === "descarga-lateral-rcyd-cambio-concentradora" && <a style={{display:"inline-flex",alignItems:"center",justifyContent:"center",maxWidth:"100%",minHeight:44,margin:"14px 0",padding:"10px 16px",borderRadius:6,background:"#104866",color:"#fff",fontWeight:600,lineHeight:1.45,textAlign:"center",whiteSpace:"normal",textDecoration:"none"}} href={"/es-cl/request-a-quote?model=rcyd-type-permanent-magnet-self-dumping-iron-remover"}>{"Cotizar el RCYD para mi correa"}</a>}
         {post.citations?.length ? (
             <section>
               <h2>{t(locale, "Fuentes utilizadas", "Fontes utilizadas", "Sources used")}</h2>

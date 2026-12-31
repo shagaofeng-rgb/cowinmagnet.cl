@@ -16,8 +16,9 @@ export async function getPublishedCatalogProducts() {
 
 const getLiveLocalizations = unstable_cache(
   () => getCmsItems(PRODUCT_LOCALIZATION_TYPE),
-  ["published-product-localizations-v1"],
-  { tags: [PRODUCT_LOCALIZATION_TAG], revalidate: 300 }
+  // Publish and restore expire this tag immediately. Draft edits use a separate key.
+  ["published-product-localizations-v2"],
+  { tags: [PRODUCT_LOCALIZATION_TAG], revalidate: 2 * 60 * 60 }
 );
 
 export const getCatalogLocalizations = cache(async (locale: Locale) => {
